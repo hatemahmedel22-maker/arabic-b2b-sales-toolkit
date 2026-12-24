@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تابعها صح — أدوات متابعة مبيعات بالعربي</title>
+<meta name="description" content="أداة مجانية مفتوحة المصدر لكتابة رسائل متابعة مبيعات بالعربي: واتساب ولينكدإن وإيميل، باللهجة السعودية والمصرية والعربية الرسمية البسيطة.">
+<style>
+  :root{
+    --ink:#17201c; --muted:#5b6b62; --bg:#f6f3ec; --card:#fffdf8;
+    --green:#0e5c46; --green-dark:#0a4635; --amber:#d99a2b; --line:#e3ddd0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+  header{background:var(--green-dark);color:#fff;padding:34px 20px 28px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+  header .wrap{padding:0}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{width:52px;height:52px;border-radius:14px;background:var(--amber);color:#23180a;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;flex:none}
+  h1{margin:0;font-size:34px;line-height:1.25}
+  .tagline{margin:8px 0 0;color:#d8e8df;font-size:17px;max-width:720px}
+  .badges{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{border:1px solid #ffffff55;border-radius:999px;padding:3px 12px;font-size:13px;color:#eef6f1}
+  main{padding:26px 0 50px}
+  .grid{display:grid;grid-template-columns:400px 1fr;gap:20px;align-items:start}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}h1{font-size:28px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card h2{margin:0 0 4px;font-size:20px}
+  .hint{color:var(--muted);font-size:14px;margin:0 0 16px}
+  label{display:block;font-weight:700;font-size:14px;margin:14px 0 5px}
+  label:first-of-type{margin-top:0}
+  input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfc8b8;border-radius:10px;background:#fff;font:inherit;font-size:15px;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);border-color:transparent}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.row{grid-template-columns:1fr}}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .seg button{padding:10px 4px;border:1px solid #cfc8b8;background:#fff;border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+  .seg button.active{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+  .generate{width:100%;margin-top:20px;padding:14px;border:0;border-radius:12px;background:var(--amber);color:#23180a;font:inherit;font-size:17px;font-weight:800;cursor:pointer}
+  .generate:hover{background:#c98c22}
+  .outputs{display:grid;gap:16px}
+  .out-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  .out-head h3{margin:0;font-size:17px}
+  .copy{border:1px solid var(--green);color:var(--green);background:#fff;border-radius:9px;padding:6px 14px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;flex:none}
+  .copy:hover{background:var(--green);color:#fff}
+  .msg{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:15px;min-height:96px}
+  .empty{color:var(--muted);text-align:center;padding:34px 16px}
+  section.library{margin-top:34px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+  .filters button{border:1px solid #cfc8b8;background:#fff;border-radius:999px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer}
+  .filters button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .tpl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .tpl .meta{font-size:12px;color:var(--green);font-weight:800;margin-bottom:6px}
+  .tpl p{margin:0;font-size:14px;color:#33413a;white-space:pre-wrap}
+  footer{border-top:1px solid var(--line);padding:22px 0 34px;color:var(--muted);font-size:14px}
+  .toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:#fff;padding:10px 22px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark">✓</div>
+      <div>
+        <h1>تابعها صح</h1>
+        <p class="tagline">رسائل متابعة مبيعات بالعربي البسيط، جاهزة للواتساب ولينكدإن والإيميل. اختر الموقف واللهجة، واملأ البيانات، وانسخ الرسالة.</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge">مجاني ومفتوح المصدر</span>
+      <span class="badge">من غير تسجيل دخول</span>
+      <span class="badge">سعودي · مصري · عربي رسمي بسيط</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <div class="card">
+      <h2>اكتب رسالتك</h2>
+      <p class="hint">كل الخانات اختيارية. اللي تسيبه فاضي هنكتب مكانه كلمة عامة مناسبة.</p>
+
+      <label for="scenario">الموقف</label>
+      <select id="scenario"></select>
+
+      <label>اللهجة</label>
+      <div class="seg" id="dialects">
+        <button type="button" data-d="saudi" class="active">سعودي</button>
+        <button type="button" data-d="egyptian">مصري</button>
+        <button type="button" data-d="formal">رسمي بسيط</button>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="client">اسم العميل</label>
+          <input id="client" placeholder="مثال: أستاذ خالد">
+        </div>
+        <div>
+          <label for="sender">اسمك</label>
+          <input id="sender" placeholder="مثال: حاتم">
+        </div>
+      </div>
+
+      <label for="company">شركة العميل</label>
+      <input id="company" placeholder="مثال: شركة النور للتجارة">
+
+      <label for="product">المنتج أو الخدمة</label>
+      <input id="product" placeholder="مثال: نظام متابعة مبيعات">
+
+      <label for="benefit">أهم نتيجة للعميل</label>
+      <input id="benefit" placeholder="مثال: متابعة أوضح للعملاء من غير ما تضيع فرصة">
+
+      <label for="next">الخطوة الجاية</label>
+      <input id="next" placeholder="مثال: مكالمة 15 دقيقة بكرة الساعة 11">
+
+      <button class="generate" id="generate" type="button">اكتب الرسائل</button>
+    </div>
+
+    <div class="outputs" id="outputs">
+      <div class="card empty">املأ البيانات واضغط «اكتب الرسائل»، وهتظهر هنا 3 نسخ جاهزة للنسخ.</div>
+    </div>
+  </div>
+
+  <section class="library">
+    <h2>مكتبة الرسائل</h2>
+    <p class="hint" id="libHint"></p>
+    <div class="filters" id="filters"></div>
+    <div class="tpl-grid" id="tplGrid"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    «تابعها صح» مشروع مفتوح المصدر لفرق المبيعات العربية. الرسائل دي نقطة بداية، عدّلها بصوتك قبل ما تبعتها، وما تبعتش رقم أو سعر أو نتيجة مش متأكد منها.
+  </div>
+</footer>
+
+<div class="toast" id="toast">اتنسخت ✓</div>
+
+<script>
+const SCENARIOS = {
+  first:   "أول تواصل مع عميل",
+  meeting: "متابعة بعد اجتماع",
+  noreply: "العميل ما ردش",
+  price:   "اعتراض على السعر",
+  closing: "إغلاق الصفقة",
+  revive:  "إعادة تنشيط عميل قديم"
+};
+const DIALECTS = { saudi:"سعودي", egyptian:"مصري", formal:"رسمي بسيط" };
+
+/* كل موقف × لهجة = نسختين. العلامات: {client} {company} {product} {benefit} {next} {sender} */
+const TEMPLATES = {
+first:{
+ saudi:[
+  "حياك الله {client}، معك {sender}. أتواصل معك لأن كثير من الشركات في مجالكم تواجه صعوبة في {benefit}. عندنا {product} يساعد فريقكم يوصل للنتيجة ذي بطريقة أبسط. هل يناسبك {next} عشان أشرح لك الفكرة باختصار؟",
+  "أهلًا {client}، أنا {sender}. شفت إن {company} تتوسع، وغالبًا مع التوسع تزيد صعوبة {benefit}. {product} مصمم يحل النقطة ذي تحديدًا. وش رأيك في {next}؟"
+ ],
+ egyptian:[
+  "أهلًا {client}، معاك {sender}. بكلمك لأن شركات كتير في مجالك بتتعب في {benefit}. عندنا {product} بيخلي الموضوع ده أبسط بكتير على فريقك. يناسبك {next} أشرح لك الفكرة بسرعة؟",
+  "إزيك {client}، أنا {sender}. لاحظت إن {company} بتكبر، ومع النمو عادةً بيصعب {benefit}. {product} معمول عشان يحل النقطة دي بالذات. إيه رأيك في {next}؟"
+ ],
+ formal:[
+  "أهلًا بك {client}، معك {sender}. أتواصل معك لأن كثيرًا من الشركات في مجالك تجد صعوبة في {benefit}. لدينا {product} يساعد فريقك على تحقيق هذه النتيجة بطريقة أبسط. هل يناسبك {next} لشرح الفكرة باختصار؟",
+  "مرحبًا {client}، أنا {sender}. لاحظت أن {company} تتوسع، ومع التوسع تزداد عادةً صعوبة {benefit}. صُمم {product} لمعالجة هذه النقطة تحديدًا. ما رأيك في {next}؟"
+ ]},
+meeting:{
+ saudi:[
+  "يعطيك العافية {client} على وقتك اليوم. مثل ما اتفقنا، الخطوة الجاية {next}. إذا عندك أي استفسار قبلها أنا موجود. شكرًا لثقتك فينا.",
+  "أهلًا {client}، سعيد بلقائنا. ألخص اللي اتكلمنا عنه: هدفكم {benefit}، و{product} هو الطريق الأقصر له. نكمل في {next} بإذن الله."
+ ],
+ egyptian:[
+  "شكرًا على وقتك النهارده {client}. زي ما اتفقنا، الخطوة الجاية {next}. لو عندك أي سؤال قبلها أنا موجود.",
+  "أهلًا {client}، اتبسطت بلقائنا. ألخص اللي اتكلمنا فيه: هدفكم {benefit}، و{product} هو أسرع طريق لده. نكمل في {next} إن شاء الله."
+ ],
+ formal:[
+  "شكرًا لك {client} على وقتك اليوم. كما اتفقنا، الخطوة التالية هي {next}. إذا كان لديك أي استفسار قبلها فأنا جاهز للرد.",
+  "أهلًا بك {client}، سعدت بلقائنا. ألخص ما تحدثنا عنه: هدفكم {benefit}، و{product} هو الطريق الأقصر لتحقيقه. نكمل في {next} بإذن الله."
+ ]},
+noreply:{
+ saudi:[
+  "أهلًا {client}، حبيت أتابع معك بخصوص {product}. أعرف إن وقتك ضيق، فباختصار: النتيجة اللي بنوصل لها هي {benefit}. هل ما زال الموضوع مهم لك، ولا أقفله من طرفي؟",
+  "حياك {client}، رسالتي الأخيرة في الموضوع ذا. إذا كان {benefit} أولوية عندك هذي الفترة، أنا جاهز نبدأ بـ{next}. وإذا لا، علمني وأوقف المتابعة."
+ ],
+ egyptian:[
+  "أهلًا {client}، حبيت أتابع معاك بخصوص {product}. عارف إن وقتك ضيق، فباختصار: النتيجة اللي بنوصل لها هي {benefit}. لسه الموضوع مهم ليك، ولا أقفل الملف من عندي؟",
+  "إزيك {client}، دي آخر رسالة مني في الموضوع ده. لو {benefit} أولوية عندك الفترة دي، أنا جاهز نبدأ بـ{next}. ولو لا، قولي وأوقف المتابعة."
+ ],
+ formal:[
+  "أهلًا بك {client}، أتابع معك بخصوص {product}. أعلم أن وقتك ضيق، فباختصار: النتيجة التي نصل إليها هي {benefit}. هل ما زال الموضوع مهمًا لك، أم أغلقه من طرفي؟",
+  "مرحبًا {client}، هذه رسالتي الأخيرة في هذا الموضوع. إذا كان {benefit} أولوية لديك في هذه الفترة، فأنا جاهز أن نبدأ بـ{next}. وإذا لم يكن كذلك، أخبرني وسأوقف المتابعة."
+ ]},
+price:{
+ saudi:[
+  "أفهمك {client}، والسعر مهم. بس خلنا نقارن صح: اللي تدفعه مقابل {benefit}، وكم تكلفك المشكلة الحالية كل شهر؟ إذا ودك، نراجع البنود بند بند في {next} ونشوف وش اللي تحتاجه فعلًا.",
+  "حقك تقارن {client}. اللي أقدر أوعدك فيه إنك ما تدفع مقابل أشياء ما تحتاجها. خلنا نحدد احتياج {company} بدقة في {next}، وبعدها تقرر على بينة."
+ ],
+ egyptian:[
+  "فاهمك {client}، والسعر مهم. بس خلينا نقارن صح: اللي هتدفعه قصاد {benefit}، والمشكلة الحالية بتكلفك كام كل شهر؟ لو تحب، نراجع البنود بند بند في {next} ونشوف إنت محتاج إيه فعلًا.",
+  "حقك تقارن {client}. اللي أقدر أوعدك بيه إنك مش هتدفع قصاد حاجات مش محتاجها. خلينا نحدد احتياج {company} بدقة في {next}، وبعدها تقرر وانت شايف الصورة كاملة."
+ ],
+ formal:[
+  "أفهمك {client}، والسعر عامل مهم. لكن دعنا نقارن بشكل صحيح: ما تدفعه مقابل {benefit}، وكم تكلفك المشكلة الحالية كل شهر؟ إذا رغبت، نراجع البنود بندًا بندًا في {next} ونحدد ما تحتاجه فعلًا.",
+  "من حقك أن تقارن {client}. ما أستطيع أن أعدك به أنك لن تدفع مقابل ما لا تحتاجه. دعنا نحدد احتياج {company} بدقة في {next}، وبعدها تقرر على بينة."
+ ]},
+closing:{
+ saudi:[
+  "أهلًا {client}، كل شيء جاهز من طرفنا. باقي خطوة واحدة: {next}، وبعدها نبدأ مباشرة. هل أثبت الموعد؟",
+  "حياك {client}، عشان ما نضيع وقت أكثر: إذا اعتمدنا اليوم، فريقك يبدأ يستفيد من {product} من أول أسبوع. أرسل لك التفاصيل النهائية الآن؟"
+ ],
+ egyptian:[
+  "أهلًا {client}، كل حاجة جاهزة من عندنا. فاضل خطوة واحدة: {next}، وبعدها نبدأ على طول. أثبت الموعد؟",
+  "إزيك {client}، عشان ما نضيعش وقت أكتر: لو اعتمدنا النهارده، فريقك يبدأ يستفيد من {product} من أول أسبوع. أبعت لك التفاصيل النهائية دلوقتي؟"
+ ],
+ formal:[
+  "أهلًا بك {client}، كل شيء جاهز من طرفنا. تبقت خطوة واحدة: {next}، وبعدها نبدأ مباشرة. هل أثبّت الموعد؟",
+  "مرحبًا {client}، حتى لا نضيع مزيدًا من الوقت: إذا اعتمدنا اليوم، سيبدأ فريقك الاستفادة من {product} من أول أسبوع. هل أرسل لك التفاصيل النهائية الآن؟"
+ ]},
+revive:{
+ saudi:[
+  "أهلًا {client}، من زمان ما تواصلنا. آخر مرة تكلمنا عن {product} وكان التوقيت غير مناسب. اليوم صار عندنا تحديثات تساعدك في {benefit} بشكل أوضح. ودك أرسل لك ملخص سريع؟",
+  "حياك {client}، تذكرت {company} وأنا أراجع عملاءنا السابقين. إذا كان {benefit} ما زال هدف عندكم، عندي شيء جديد يستاهل تشوفه. يناسبك {next}؟"
+ ],
+ egyptian:[
+  "أهلًا {client}، من زمان ما اتكلمناش. آخر مرة اتكلمنا عن {product} وكان التوقيت مش مناسب. دلوقتي بقى عندنا تحديثات تساعدك في {benefit} بشكل أوضح. تحب أبعت لك ملخص سريع؟",
+  "إزيك {client}، افتكرت {company} وأنا براجع عملاءنا اللي فاتوا. لو {benefit} لسه هدف عندكم، عندي حاجة جديدة تستاهل تشوفها. يناسبك {next}؟"
+ ],
+ formal:[
+  "أهلًا بك {client}، منذ زمن لم نتواصل. آخر مرة تحدثنا عن {product} ولم يكن التوقيت مناسبًا. اليوم لدينا تحديثات تساعدك في {benefit} بشكل أوضح. هل تريد أن أرسل لك ملخصًا سريعًا؟",
+  "مرحبًا {client}، تذكرت {company} وأنا أراجع عملاءنا السابقين. إذا كان {benefit} ما زال هدفًا لديكم، فلدي جديد يستحق أن تراه. هل يناسبك {next}؟"
+ ]}
+};
+
+let dialect = "saudi";
+const $ = id => document.getElementById(id);
+
+const scenarioSel = $("scenario");
+Object.entries(SCENARIOS).forEach(([k,v])=>{
+  const o=document.createElement("option"); o.value=k; o.textContent=v; scenarioSel.appendChild(o);
+});
+
+$("dialects").addEventListener("click", e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  dialect=b.dataset.d;
+  document.querySelectorAll("#dialects button").forEach(x=>x.classList.toggle("active",x===b));
+});
+
+function values(){
+  return {
+    client: $("client").value.trim() || "أستاذي الكريم",
+    sender: $("sender").value.trim() || "فريق المبيعات",
+    company: $("company").value.trim() || "شركتكم",
+    product: $("product").value.trim() || "حلّنا",
+    benefit: $("benefit").value.trim() || "متابعة أوضح للعملاء ونتائج مبيعات ثابتة",
+    next: $("next").value.trim() || "مكالمة قصيرة هذا الأسبوع"
+  };
+}
+function fill(tpl, v){
+  return tpl.replace(/\{(\w+)\}/g, (_,k)=> v[k] ?? "");
+}
+
+function generate(){
+  const v = values();
+  const base = fill(TEMPLATES[scenarioSel.value][dialect][0], v);
+  const subject = {
+    first:`فكرة سريعة لـ${v.company}`, meeting:"ملخص اجتماعنا والخطوة التالية",
+    noreply:"متابعة أخيرة", price:"مراجعة السعر بندًا بندًا",
+    closing:"الخطوة الأخيرة للبدء", revive:"جديد يستحق أن تراه"
+  }[scenarioSel.value];
+
+  const outputs = [
+    {title:"واتساب", text: base},
+    {title:"لينكدإن", text: base + `\n\n— ${v.sender}`},
+    {title:"إيميل", text: `الموضوع: ${subject}\n\n${base}\n\nمع الشكر،\n${v.sender}`}
+  ];
+
+  $("outputs").innerHTML = outputs.map((o,i)=>`
+    <div class="card">
+      <div class="out-head"><h3>${o.title}</h3>
+      <button class="copy" type="button" data-i="${i}">انسخ</button></div>
+      <div class="msg" id="msg-${i}"></div>
+    </div>`).join("");
+  outputs.forEach((o,i)=>{ $("msg-"+i).textContent = o.text; });
+
+  document.querySelectorAll(".copy").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      const text = $("msg-"+btn.dataset.i).textContent;
+      try{ await navigator.clipboard.writeText(text); }
+      catch(e){
+        const ta=document.createElement("textarea"); ta.value=text;
+        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+      }
+      const toast=$("toast"); toast.classList.add("show");
+      setTimeout(()=>toast.classList.remove("show"),1600);
+    });
+  });
+}
+$("generate").addEventListener("click", generate);
+
+/* مكتبة الرسائل */
+const allTemplates = [];
+Object.entries(TEMPLATES).forEach(([s,byDialect])=>{
+  Object.entries(byDialect).forEach(([d,list])=>{
+    list.forEach(t=> allTemplates.push({scenario:s, dialect:d, text:t}));
+  });
+});
+$("libHint").textContent = `${allTemplates.length} رسالة جاهزة. العلامات بين القوسين { } تتبدل ببيانات العميل.`;
+
+const filters = $("filters");
+[["all","الكل"], ...Object.entries(SCENARIOS)].forEach(([k,v],i)=>{
+  const b=document.createElement("button"); b.type="button"; b.textContent=v; b.dataset.f=k;
+  if(i===0) b.classList.add("active");
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("active",x===b));
+    renderLibrary(k);
+  });
+  filters.appendChild(b);
+});
+
+function renderLibrary(filter){
+  const list = allTemplates.filter(t=> filter==="all" || t.scenario===filter);
+  $("tplGrid").innerHTML = list.map(t=>`
+    <div class="tpl">
+      <div class="meta">${SCENARIOS[t.scenario]} · ${DIALECTS[t.dialect]}</div>
+      <p></p>
+    </div>`).join("");
+  document.querySelectorAll("#tplGrid .tpl p").forEach((p,i)=>{ p.textContent=list[i].text; });
+}
+renderLibrary("all");
+</script>
+</body>
+</html>
